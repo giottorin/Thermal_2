@@ -7,3 +7,6 @@ runs/
 data/
 *.pt
 publish/build/
+python_arm64
+shim/
+1.py

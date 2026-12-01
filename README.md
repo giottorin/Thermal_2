@@ -63,7 +63,8 @@ python -m src.eval.aggregate          # rebuild report/results_summary.md
 python -m src.manual.check_all        # validate manual implementations
 ```
 
-Queue scripts (`mega_v2s.sh`, `night_v2s.sh`, `watchdog_v2s.sh`) are
+Experiment-queue scripts live in `ops/` (`mega_v2s.sh`, `night_v2s.sh`,
+`overnight*.sh`) — they are the exact commands that produced the reported runs,
 idempotent: completed runs are skipped via their JSON artifacts.
 
 ## License & citation
