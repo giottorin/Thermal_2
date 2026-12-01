@@ -17,6 +17,9 @@ Otsu (morpho_baseline.py uses skimage.filters.threshold_otsu):
   computed from the 256-bin histogram in O(256) with cumulative sums.
 """
 import numpy as np
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def knn_predict(Xtr, ytr, Xte, k=3):
@@ -91,14 +94,16 @@ def selfcheck():
     from skimage.filters import threshold_otsu
     from PIL import Image
     import glob
-    p = glob.glob("data/processed_v2s/train/*/*.jpg")[0]
-    im = np.asarray(Image.open(p).convert("L"), float) / 255.
-    assert abs(otsu(im) - threshold_otsu(im)) < 0.01
-    print("selfcheck cluster: kNN vs sklearn, k-means vs sklearn, Otsu vs skimage OK")
+    imgs = glob.glob(str(REPO_ROOT / "data/processed_v2s/train/*/*.jpg"))
+    if imgs:
+        im = np.asarray(Image.open(imgs[0]).convert("L"), float) / 255.
+        assert abs(otsu(im) - threshold_otsu(im)) < 0.01
+        print("selfcheck cluster: kNN vs sklearn, k-means vs sklearn, Otsu vs skimage OK")
+    else:
+        print("selfcheck cluster: kNN vs sklearn, k-means vs sklearn OK (Otsu vs skimage skipped: dataset not present)")
     return True
 
 
 if __name__ == "__main__":
-    import sys, os
-    os.chdir("/Users/arina_1/PycharmProject/thermal2")
+    import sys
     sys.exit(0 if selfcheck() else 1)

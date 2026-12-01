@@ -79,7 +79,7 @@ def selfcheck():
     # bootstrap_f1 on a real stored cm
     import json
     from pathlib import Path
-    f = sorted(Path("runs").glob("*_ft_resnet18_s0_nall.json"))
+    f = sorted((Path(__file__).resolve().parents[2] / "runs").glob("*_ft_resnet18_s0_nall.json"))
     if f:
         r = json.loads(f[0].read_text())
         lo, hi, pt = bootstrap_f1_cm(np.array(r["cm"]))
@@ -90,6 +90,5 @@ def selfcheck():
 
 
 if __name__ == "__main__":
-    import sys, os
-    os.chdir("/Users/arina_1/PycharmProject/thermal2")
+    import sys
     sys.exit(0 if selfcheck() else 1)

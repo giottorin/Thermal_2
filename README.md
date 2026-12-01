@@ -1,5 +1,8 @@
 # thermal2 — Object Recognition in Thermal-Imager Data
 
+[![tests](https://github.com/giottorin/Thermal_2/actions/workflows/tests.yml/badge.svg)](https://github.com/giottorin/Thermal_2/actions/workflows/tests.yml)
+[![Dataset DOI](https://img.shields.io/badge/dataset-10.5281%2Fzenodo.24710055-blue)](https://doi.org/10.5281/zenodo.24710055)
+
 Independent research project extending a 2022 BSc thesis on ML methods for
 object recognition in thermal images. Classification + detection on a
 self-collected, self-annotated dataset with an emphasis on **evaluation
@@ -51,7 +54,7 @@ src/classical/  morphology baseline, Fourier analysis, wavelet denoise,
 src/data/       manifest, split verification, annotation builders
 src/eval/       aggregation, OOD evaluation
 report/         draft_report.md, manual_math.md, results_summary.md
-data/           dataset (published separately on Zenodo/Kaggle — DOI TBD)
+data/           dataset (published separately on Zenodo/Kaggle — see below)
 ```
 
 ## Reproduce
@@ -63,9 +66,17 @@ python -m src.eval.aggregate          # rebuild report/results_summary.md
 python -m src.manual.check_all        # validate manual implementations
 ```
 
+For the manual-math checks alone a lightweight install is enough
+(`numpy scipy scikit-learn scikit-image pillow torch` — the same set CI uses);
+training the neural baselines needs the full `requirements.txt`.
+
 Experiment-queue scripts live in `ops/` (`mega_v2s.sh`, `night_v2s.sh`,
 `overnight*.sh`) — they are the exact commands that produced the reported runs,
 idempotent: completed runs are skipped via their JSON artifacts.
+
+`notebooks/thermal2-eda-and-baseline.ipynb` — executable EDA of the dataset
+with a classical HOG baseline (runs on Kaggle out of the box against the
+dataset mirror).
 
 ## License & citation
 

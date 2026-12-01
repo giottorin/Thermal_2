@@ -2,8 +2,7 @@
 calls they mirror. Output goes into the report as verification evidence.
 Run: .venv/bin/python -m src.manual.check_all
 """
-import importlib, sys, os
-os.chdir("/Users/arina_1/PycharmProject/thermal2")
+import importlib, sys
 
 MODS = ["metrics", "probs", "cluster", "morphology", "optimize", "stats"]
 ok = True

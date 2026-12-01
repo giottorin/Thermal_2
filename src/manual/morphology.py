@@ -15,6 +15,9 @@ nearest orientation bin, no spatial interpolation, block stride 1 cell,
 L2-Hys normalisation (L2, clip 0.2, renormalise).
 """
 import numpy as np
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _sliding_extreme_1d(a, k, fun):      # along last axis
@@ -108,17 +111,19 @@ def selfcheck():
     l1, n1 = label4(m); l2, n2 = ndi.label(m)
     same = (l1 > 0) == (l2 > 0)
     assert n1 == n2 and same.all(), "label4"
-    p = glob.glob("data/processed_v2s/test/*/*.jpg")[0]
-    im = np.asarray(Image.open(p).convert("L").resize((128, 160)), float) / 255.
-    h1 = hog(im, pixels_per_cell=(16, 16), cells_per_block=(2, 2))
-    h2 = sk_hog(im, orientations=9, pixels_per_cell=(16, 16), cells_per_block=(2, 2))
-    corr = np.corrcoef(h1, h2)[0, 1]
-    print(f"selfcheck morphology: filters/labels exact, HOG corr vs skimage={corr:.4f}")
-    assert corr > 0.98, "HOG drift"
+    imgs = glob.glob(str(REPO_ROOT / "data/processed_v2s/test/*/*.jpg"))
+    if imgs:
+        im = np.asarray(Image.open(imgs[0]).convert("L").resize((128, 160)), float) / 255.
+        h1 = hog(im, pixels_per_cell=(16, 16), cells_per_block=(2, 2))
+        h2 = sk_hog(im, orientations=9, pixels_per_cell=(16, 16), cells_per_block=(2, 2))
+        corr = np.corrcoef(h1, h2)[0, 1]
+        print(f"selfcheck morphology: filters/labels exact, HOG corr vs skimage={corr:.4f}")
+        assert corr > 0.98, "HOG drift"
+    else:
+        print("selfcheck morphology: filters/labels exact (HOG vs skimage skipped: dataset not present)")
     return True
 
 
 if __name__ == "__main__":
-    import sys, os
-    os.chdir("/Users/arina_1/PycharmProject/thermal2")
+    import sys
     sys.exit(0 if selfcheck() else 1)

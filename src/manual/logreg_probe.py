@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from src.manual.optimize import softmax_regression_gd
 from src.manual.metrics import confusion_matrix, macro_f1
 
-ROOT = Path("/Users/arina_1/PycharmProject/thermal2")
+ROOT = Path(__file__).resolve().parents[2]
 DATA_DIR = os.environ.get("DATA_DIR", "processed_v2s")
 DATA = ROOT / "data" / DATA_DIR
 
