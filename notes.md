@@ -316,3 +316,15 @@ gradcam.py писал артефакты как "..._{DATA_DIR}..." буквал
   boxes_train.json 423/526, boxes_val.json 61/81, boxes_test.json 118/138 = 745 boxes, 0 missing.
 - ~1.24 objects/frame; largest classes pot(95) cup(92) fire(82); rare: traffic light(3), laptop(7), iron(8).
 - Old partial export superseded (raws kept in data/annotations_raw/).
+
+## incident: .DS_Store class-listing
+- night_analysis per-class table mapped cm indices to class names including
+  macOS .DS_Store files (iterdir() without is_dir()) -> labels shifted, table
+  invalid. Fixed + recomputed; all run metrics unaffected (computed by sklearn
+  during training). Same pattern found+fixed in frcnn.py; morpho_baseline was
+  safe (inner is_dir check). Deleted all .DS_Store under data/.
+
+2026-12-01: PUBLISHED. GitHub repo live (giottorin/Thermal_2, MIT).
+Zenodo record live: DOI 10.5281/zenodo.24710055 (CC-BY-4.0, dataset+results
+zips). DOI cited in README + draft_report.md and pushed. Remaining: Kaggle
+upload (publish/build/kaggle_dataset.zip, manual drag-drop).
