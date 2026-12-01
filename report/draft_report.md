@@ -521,5 +521,13 @@ gray-версия теряет мало.
 - [ ] доразметка боксов → Faster R-CNN (torchvision) + YOLO-detect —
       воссоединение с детекционной частью ВКР
 - [ ] ручной просмотр unlabeled_review → возможно +новые классы/OOD
-- [ ] Zenodo DOI, GitHub-репо с этим отчётом
+- [x] Zenodo DOI, GitHub-репо с этим отчётом — см. ниже
 - [ ] McNemar: gray-ft vs color-ft — статзначимость различия
+
+## 9. Доступность данных и кода
+
+- Датасет и компендиум результатов: Zenodo, DOI
+  `10.5281/zenodo.24710055` — https://doi.org/10.5281/zenodo.24710055
+  (CC-BY-4.0; dataset zip + results compendium)
+- Код, отчёты, фигуры, инструкции воспроизведения:
+  https://github.com/giottorin/Thermal_2 (MIT)
