@@ -68,7 +68,7 @@ idempotent: completed runs are skipped via their JSON artifacts.
 
 ## License & citation
 
-Code: MIT. Dataset: CC-BY-4.0 — [doi.org/10.5281/zenodo.24710055](https://doi.org/10.5281/zenodo.24710055) (also on Kaggle).
+Code: MIT. Dataset: CC-BY-4.0 — [doi.org/10.5281/zenodo.24710055](https://doi.org/10.5281/zenodo.24710055) (also on [Kaggle](https://www.kaggle.com/datasets/arinaabrosimova/thermal-imager-household-objects)).
 
 ```
 Abrosimova, A. (2026). Thermal-Imager Household Objects:

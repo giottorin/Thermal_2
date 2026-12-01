@@ -326,5 +326,4 @@ gradcam.py писал артефакты как "..._{DATA_DIR}..." буквал
 
 2026-12-01: PUBLISHED. GitHub repo live (giottorin/Thermal_2, MIT).
 Zenodo record live: DOI 10.5281/zenodo.24710055 (CC-BY-4.0, dataset+results
-zips). DOI cited in README + draft_report.md and pushed. Remaining: Kaggle
-upload (publish/build/kaggle_dataset.zip, manual drag-drop).
+zips). DOI cited in README + draft_report.md and pushed. Kaggle live: kaggle.com/datasets/arinaabrosimova/thermal-imager-household-objects.
